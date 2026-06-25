@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>メイプル＆Live2D かわいいPC構成メーカー</title>
+<style>
+:root{
+ --bg:#fff7fb; --card:#ffffff; --card2:#fdeef4; --text:#3a2a31; --muted:#8a6b76;
+ --line:rgba(212,83,126,.18); --line2:rgba(212,83,126,.32);
+ --pink:#d4537e; --acc:#99245a; --selbg:#fdeef4; --tile:#FBEAF0; --note:#b08a98;
+ --rl:14px; --rm:10px; --rx:18px;
+}
+@media (prefers-color-scheme:dark){
+ :root{ --bg:#181216; --card:#241a20; --card2:#2e2028; --text:#f3e7ec; --muted:#c8a4b3;
+  --line:rgba(244,147,177,.18); --line2:rgba(244,147,177,.34);
+  --pink:#f48ab0; --acc:#ffb3cf; --selbg:rgba(212,83,126,.18); --note:#a986979e; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+.app{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.hero{background:var(--card2);border:1.5px solid #ed93b1;border-radius:var(--rx);padding:18px 14px;text-align:center}
+.hsprite{display:flex;gap:6px;justify-content:center;align-items:flex-end}
+.hero h1{font-size:21px;font-weight:700;margin:8px 0 5px;letter-spacing:.2px}
+.hero .lead{font-size:13.5px;color:var(--muted);margin:0 auto;max-width:540px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 2px}
+.tbtn{font:inherit;font-size:13px;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tbtn:active{transform:scale(.97)}
+.savednote{font-size:11.5px;color:var(--note);text-align:center;margin:8px 0 0}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.chip{background:var(--card2);border-radius:var(--rm);padding:10px 12px}
+.chip .k{font-size:12px;color:var(--muted)}
+.chip .v{font-size:14.5px;font-weight:700;margin-top:3px}
+.sec{font-size:16px;font-weight:700;margin:24px 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);padding:13px;display:flex;flex-direction:column}
+.pcard.feat{border:2px solid var(--pink)}
+.pcard.active{border:2px solid var(--pink);box-shadow:0 0 0 3px var(--selbg)}
+.pbadge{align-self:flex-start;background:var(--selbg);color:var(--acc);font-size:11.5px;padding:2px 10px;border-radius:999px;margin-bottom:7px;font-weight:700}
+.pname{font-size:15px;font-weight:700}
+.pprice{font-size:13px;color:var(--muted);margin:5px 0}
+.pprice b{color:var(--text);font-size:16px}
+.ptarget{font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 0 11px;flex:1}
+.pbtn{width:100%;font:inherit;font-size:13px;font-weight:700;background:var(--pink);color:#fff;border:none;border-radius:var(--rm);padding:9px;cursor:pointer}
+.pbtn:active{transform:scale(.98)}
+.pthumb{width:100%;height:112px;border-radius:var(--rm);overflow:hidden;background:#FBEAF0;margin-bottom:9px;display:flex;align-items:center;justify-content:center}
+.pthumbimg{width:100%;height:100%;object-fit:contain;display:block}
+.psvg{display:flex;align-items:center;justify-content:center}
+.totbar{background:var(--card2);border:1.5px solid #ed93b1;border-radius:var(--rl);padding:14px 16px;margin:14px 0;position:sticky;top:8px;z-index:5}
+.totrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.totrow .lbl{font-size:13.5px;color:var(--muted)}
+.totnum{font-size:26px;font-weight:800;color:var(--acc)}
+.totsub{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+.totsub b{color:var(--text);font-weight:700}
+.totnote{font-size:11.5px;color:var(--note);margin-top:9px}
+.cat{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.cathead{display:flex;gap:12px;align-items:flex-start}
+.catname{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catopt{font-size:11px;background:var(--bg);color:var(--muted);padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.catwhat{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.55}
+.why{margin:9px 0 2px}
+.why summary{font-size:12.5px;color:var(--pink);cursor:pointer;list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why p{font-size:13px;color:var(--muted);line-height:1.6;margin:7px 0 0;background:var(--card2);padding:10px 12px;border-radius:var(--rm)}
+.opts{display:grid;grid-template-columns:1fr;gap:9px;margin-top:11px}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--rl);padding:11px;cursor:pointer}
+.opt:hover{border-color:var(--line2)}
+.opt.sel{border:2px solid var(--pink);background:var(--selbg);padding:10px}
+.optart{flex:0 0 auto;line-height:0;width:54px;height:54px}
+.thumbimg{width:54px;height:54px;object-fit:contain;border-radius:13px;background:#FBEAF0;display:block;padding:3px;box-sizing:border-box}
+.thumbsvg{display:block}
+.optinfo{flex:1;min-width:0}
+.optname{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--text)}
+.chk{display:none;color:var(--pink);font-weight:700}
+.opt.sel .chk{display:inline}
+.optmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.price{font-size:14px;font-weight:700;color:var(--text)}
+.opt.sel .price{color:var(--acc)}
+.tbadge{font-size:11px;padding:1px 8px;border-radius:999px;font-weight:700}
+.t-entry{background:#EAF3DE;color:#3B6D11}
+.t-standard{background:#FBEAF0;color:#993556}
+.t-high{background:#EEEDFE;color:#534AB7}
+.cbadge{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.cbadge.pk{background:#FBEAF0;color:#993556;border-color:transparent}
+.cbadge.glow{background:#F4C0D1;color:#72243E;border-color:transparent}
+.recb{font-size:11px;padding:1px 8px;border-radius:999px;background:#FAEEDA;color:#854F0B;font-weight:700}
+.blurb{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.more{font:inherit;font-size:12px;background:transparent;border:none;color:var(--pink);padding:7px 0 0;cursor:pointer}
+.spec{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:8px;background:var(--card2);padding:9px 11px;border-radius:var(--rm)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);padding:15px}
+.sumrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.sumrow .sl{color:var(--muted);flex:0 0 92px}
+.sumrow .sn{flex:1;min-width:0}
+.sumrow .sp{font-weight:700;white-space:nowrap}
+.sumtot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:14px;font-weight:700}
+.sumtot .big{font-size:23px;color:var(--acc)}
+.sumnote{font-size:12px;color:var(--note);margin-top:10px;line-height:1.6}
+.guide{margin-top:20px;background:var(--card2);border-radius:var(--rl);padding:4px 14px}
+.guide>summary{font-size:14px;font-weight:700;cursor:pointer;padding:12px 0;list-style:none}
+.guide>summary::-webkit-details-marker{display:none}
+.guide h4{font-size:13.5px;font-weight:700;margin:14px 0 4px}
+.guide p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0 0 6px}
+.guide ul{margin:4px 0 12px;padding-left:18px}
+.guide li{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:7px}
+.foot{text-align:center;font-size:11.5px;color:var(--note);margin-top:26px;line-height:1.7}
+.lightbox{position:fixed;inset:0;background:rgba(40,18,28,.74);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.lightbox.on{display:flex}
+#lbimg{max-width:92vw;max-height:80vh;border-radius:14px;background:#fff;padding:6px}
+.lbcap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-size:14px;padding:0 16px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.lbclose{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.4);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.thumbimg,.pthumbimg{cursor:zoom-in}
+.chatfab{position:fixed;right:16px;bottom:16px;z-index:900;background:var(--pink);color:#fff;border:none;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(212,83,126,.45)}
+.chatpanel{position:fixed;right:16px;bottom:16px;z-index:950;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 24px));background:var(--card);border:1.5px solid #ed93b1;border-radius:var(--rl);display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.chatpanel.on{display:flex}
+.chathead{background:var(--card2);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.chathead .ttl{font-size:14px;font-weight:700}
+.chathead button{background:transparent;border:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+.chatlog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:var(--card2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--pink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.sys{align-self:center;font-size:12px;color:var(--note);text-align:center}
+.chatsug{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.chatsug button{font:inherit;font-size:12px;background:var(--card2);color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.chatin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chatin input{flex:1;font:inherit;font-size:14px;border:1px solid var(--line2);border-radius:999px;padding:9px 14px;background:var(--bg);color:var(--text)}
+.chatin button{background:var(--pink);color:#fff;border:none;border-radius:999px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.keybar{padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;font:inherit;font-size:13px;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--text)}
+.keyrow button{background:var(--pink);color:#fff;border:none;border-radius:8px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+.keynote{font-size:11px;color:var(--note);margin-top:6px;line-height:1.5}
+.keynote a{color:var(--pink)}
+#quote{display:none}
+#quote h1{font-size:20px;margin:0;color:#99245a}
+#quote .qh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #d4537e;padding-bottom:8px;margin-bottom:14px}
+#quote .qmeta{font-size:12px;color:#555;text-align:right;line-height:1.5}
+#quote table{width:100%;border-collapse:collapse;font-size:12.5px}
+#quote th{text-align:left;background:#fbeaf0;color:#99245a;padding:7px 8px;border-bottom:1px solid #edb3c8}
+#quote td{padding:7px 8px;border-bottom:1px solid #eee;color:#333}
+#quote td.num,#quote th.num{text-align:right;white-space:nowrap}
+#quote .qtot{font-size:18px;font-weight:700;color:#99245a;text-align:right;margin-top:8px;border-top:2px solid #d4537e;padding-top:8px}
+#quote .qnote{font-size:11px;color:#666;margin-top:14px;line-height:1.7}
+@media print{
+ body.print-quote .app,body.print-quote .chatfab,body.print-quote .chatpanel,body.print-quote .lightbox{display:none!important}
+ body.print-quote #quote{display:block!important}
+ @page{margin:14mm}
+}
+@media print{
+ body{background:#fff}
+ .toolbar,.more,.pbtn,.totbar,.chatfab,.chatpanel,.lightbox{display:none!important}
+ .opt:not(.sel){display:none}
+ .why,.guide{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <div class="hsprite" id="sprites"></div>
+    <h1>メイプル＆Live2D かわいいPC構成メーカー</h1>
+    <p class="lead">白とピンクでまとめた、メイプルストーリーもLive2D配信も快適な一台を、女の子目線でやさしく選べます。パーツを選ぶと合計金額が自動で変わります。</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="tbtn" id="btnQuote">📄 積算書をPDFで保存</button>
+    <button class="tbtn" id="btnPrint">🖨️ この画面を印刷</button>
+    <button class="tbtn" id="btnReset">↩ 最初の構成にもどす</button>
+  </div>
+  <p class="savednote">えらんだ構成はこの端末に自動で保存されます（次に開いたとき続きから使えます）。</p>
+
+  <div class="chips" id="chips"></div>
+
+  <h2 class="sec">🎀 おすすめ構成からえらぶ</h2>
+  <div class="pgrid" id="presets"></div>
+
+  <div class="totbar">
+    <div class="totrow"><span class="lbl">いまの合計（目安）</span><span class="totnum" id="totnum">¥0</span></div>
+    <div class="totsub"><span>本体パーツ <b id="tcore">¥0</b></span><span>ケース <b id="tcase">¥0</b></span><span>オプション <b id="topt">¥0</b></span></div>
+    <div class="totnote">※ Windows（OS）・送料・組み立て代行などは、ここには含まれていません。</div>
+  </div>
+
+  <h2 class="sec">🛠️ パーツをカスタムする</h2>
+  <div id="config"></div>
+
+  <h2 class="sec">🧾 えらんだ構成のまとめ</h2>
+  <div class="card" id="summary"></div>
+
+  <div id="guide"></div>
+
+  <div class="foot">メイプル＆Live2D かわいいPC構成メーカー<br>価格は2026年6月の日本の実売目安です。買う前に価格.comなどで最新価格を確認してね。</div>
+</div>
+
+<div id="quote"></div>
+
+<div class="lightbox" id="lightbox" onclick="window.__zoomClose()"><button class="lbclose" aria-label="閉じる" onclick="window.__zoomClose()">×</button><img id="lbimg" src="" alt="" onclick="event.stopPropagation()"><div class="lbcap" id="lbcap"></div></div>
+
+<button class="chatfab" id="chatfab">💬 きいてみる</button>
+<div class="chatpanel" id="chatpanel">
+  <div class="chathead"><span class="ttl">🍄 PCそうだんアシスタント</span><span><button id="chatkey" aria-label="APIキー設定" title="APIキー設定">⚙</button><button id="chatclose" aria-label="閉じる">×</button></span></div>
+  <div class="keybar" id="keybar" hidden>
+    <div class="keyrow"><input id="keyinput" type="password" placeholder="sk-... (OpenAI APIキー)" autocomplete="off"><button id="keysave">保存</button></div>
+    <div class="keynote">🔒 キーはこの端末のブラウザだけに保存され、GitHubやファイルには上がりません。共用PCでは使わないでね。 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">キーを取得</a> ／ <span id="keyclear" style="text-decoration:underline;cursor:pointer">消す</span></div>
+  </div>
+  <div class="chatlog" id="chatlog"></div>
+  <div class="chatsug" id="chatsug"></div>
+  <div class="chatin"><input id="chatinput" type="text" placeholder="例：この構成で配信できる？" autocomplete="off"><button id="chatsend">送信</button></div>
+</div>
+
+<script>
+(function(){
+var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+var yen=function(n){return '¥'+Number(n||0).toLocaleString('ja-JP');};
+
+var COL={white:['#FFFFFF','#E48FAE'],pink:['#F6B8CE','#D4537E'],dark:['#6E6C78','#3C3A45'],silver:['#D8D6CC','#A9A79D'],blue:['#BFE3F2','#5BA8CC']};
+function colKey(c){c=c||'';if(/ピンク|ローズ|ストロベリー|クォーツ|Bubble|PINK/i.test(c))return'pink';if(/ホワイト|白|WHITE/i.test(c))return'white';if(/パステルブルー|水色|ブルー|青|BLUE/i.test(c))return'blue';if(/シルバー/.test(c))return'silver';if(/ブラック|黒|BLACK/i.test(c))return'dark';return'pink';}
+function shortColor(c){c=c||'';if(/ピンク|ローズ|ストロベリー|クォーツ|Bubble|PINK/i.test(c))return'ピンク系';if(/ホワイト|白|WHITE/i.test(c))return'ホワイト';if(/パステルブルー|水色/.test(c))return'パステル';if(/ブルー|青/.test(c))return'ブルー基板';if(/シルバー/.test(c))return'シルバー';if(/ブラック|黒/.test(c))return'ブラック';if(/なし|内蔵|-/.test(c))return'';return c.slice(0,5);}
+function isGlow(c){return /RGB|光/.test(c||'');}
+
+function tile(inner){return '<svg viewBox="0 0 56 56" width="54" height="54" aria-hidden="true"><rect x="1" y="1" width="54" height="54" rx="13" fill="#FBEAF0"/>'+inner+'</svg>';}
+function art(type,color){var c=COL[colKey(color)],f=c[0],s=c[1],i='';
+ if(type==='cpu'){i='<rect x="16" y="16" width="24" height="24" rx="5" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/>';for(var k=0;k<3;k++){var p=20+k*6;i+='<rect x="'+p+'" y="11" width="2.4" height="4" rx="1" fill="'+s+'"/><rect x="'+p+'" y="41" width="2.4" height="4" rx="1" fill="'+s+'"/><rect x="11" y="'+p+'" width="4" height="2.4" rx="1" fill="'+s+'"/><rect x="41" y="'+p+'" width="4" height="2.4" rx="1" fill="'+s+'"/>';}i+='<path d="M28 25 c-2-3-7-1-7 2 c0 3 5 6 7 7 c2-1 7-4 7-7 c0-3-5-5-7-2 Z" fill="#D4537E"/>';}
+ else if(type==='gpu'){i='<rect x="8" y="20" width="36" height="17" rx="4" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><rect x="11" y="37" width="8" height="4" rx="1" fill="'+s+'"/><circle cx="20" cy="28" r="5.6" fill="#fff" stroke="'+s+'" stroke-width="1"/><circle cx="34" cy="28" r="5.6" fill="#fff" stroke="'+s+'" stroke-width="1"/><circle cx="20" cy="28" r="1.4" fill="'+s+'"/><circle cx="34" cy="28" r="1.4" fill="'+s+'"/>';}
+ else if(type==='mobo'){i='<rect x="11" y="9" width="34" height="38" rx="4" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><rect x="16" y="14" width="11" height="11" rx="2" fill="'+s+'" opacity=".3"/><rect x="31" y="14" width="9" height="4" rx="1" fill="'+s+'" opacity=".4"/><rect x="31" y="20" width="9" height="4" rx="1" fill="'+s+'" opacity=".4"/><rect x="16" y="30" width="24" height="3" rx="1.5" fill="'+s+'" opacity=".5"/><rect x="16" y="36" width="24" height="3" rx="1.5" fill="'+s+'" opacity=".5"/>';}
+ else if(type==='ram'){i='<rect x="21" y="9" width="14" height="33" rx="2" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><rect x="24" y="13" width="8" height="9" rx="1" fill="'+s+'" opacity=".25"/><rect x="23" y="40" width="4.5" height="4" fill="#E6B422"/><rect x="29" y="40" width="4.5" height="4" fill="#E6B422"/><path d="M28 6 l1.6 3 l-3.2 0 Z" fill="#D4537E"/>';}
+ else if(type==='ssd'){i='<rect x="12" y="23" width="32" height="11" rx="2" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><rect x="14" y="26" width="9" height="5" rx="1" fill="'+s+'" opacity=".3"/><rect x="40" y="25" width="3" height="2" fill="#E6B422"/><rect x="40" y="29" width="3" height="2" fill="#E6B422"/>';}
+ else if(type==='cooler'){i='<circle cx="28" cy="28" r="15" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/>';for(var a=0;a<5;a++){var ang=a*72*Math.PI/180;var x1=28+Math.cos(ang)*5,y1=28+Math.sin(ang)*5,x2=28+Math.cos(ang+0.9)*13,y2=28+Math.sin(ang+0.9)*13;i+='<path d="M28 28 L'+x1.toFixed(1)+' '+y1.toFixed(1)+' Q'+(28+Math.cos(ang+0.4)*12).toFixed(1)+' '+(28+Math.sin(ang+0.4)*12).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+s+'" opacity=".25"/>';}i+='<circle cx="28" cy="28" r="4" fill="'+s+'"/>';}
+ else if(type==='psu'){i='<rect x="11" y="16" width="34" height="24" rx="4" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><circle cx="23" cy="28" r="8" fill="#fff" stroke="'+s+'" stroke-width="1"/><circle cx="23" cy="28" r="1.6" fill="'+s+'"/><rect x="35" y="22" width="6" height="2.4" rx="1" fill="'+s+'" opacity=".5"/><rect x="35" y="27" width="6" height="2.4" rx="1" fill="'+s+'" opacity=".5"/><rect x="35" y="32" width="6" height="2.4" rx="1" fill="'+s+'" opacity=".5"/>';}
+ else if(type==='monitor'){i='<rect x="9" y="11" width="38" height="25" rx="3" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><rect x="13" y="15" width="30" height="17" rx="2" fill="#D4537E" opacity=".14"/><rect x="25" y="36" width="6" height="6" fill="'+s+'"/><rect x="19" y="42" width="18" height="3" rx="1.5" fill="'+s+'"/>';}
+ else if(type==='kbd'){i='<rect x="8" y="20" width="40" height="18" rx="4" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/>';for(var r=0;r<2;r++)for(var col=0;col<6;col++){i+='<circle cx="'+(14+col*5.5)+'" cy="'+(26+r*7)+'" r="1.7" fill="'+s+'" opacity=".4"/>';}}
+ else if(type==='case'){i='<rect x="17" y="7" width="22" height="42" rx="4" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><rect x="20" y="11" width="15" height="30" rx="3" fill="#D4537E" opacity=".12" stroke="'+s+'" stroke-width="0.8"/><path d="M27.5 22 c-1.6-2.4-5.5-0.8-5.5 1.6 c0 2.4 4 4.6 5.5 5.6 c1.5-1 5.5-3.2 5.5-5.6 c0-2.4-3.9-4-5.5-1.6 Z" fill="#D4537E" opacity=".75"/><circle cx="35" cy="14" r="1.4" fill="'+s+'"/>';}
+ else if(type==='none'){i='<circle cx="28" cy="28" r="13" fill="none" stroke="#D4537E" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M28 22 v12 M22 28 h12" stroke="#D4537E" stroke-width="1.8" stroke-linecap="round"/>';}
+ return tile(i);}
+
+var PHOTOS={};
+var NOIMG={'igpu-note':1,'none-monitor':1,'none-periph':1};
+function thumb(cat,id,atype,color,name){
+ if(NOIMG[id])return art(atype,color);
+ var srcs=[];if(window.__EMBED&&window.__EMBED[id])srcs.push(window.__EMBED[id]);srcs.push('images/'+id+'.png');if(PHOTOS[id])srcs.push(PHOTOS[id]);
+ var ds=esc(JSON.stringify(srcs)).replace(/"/g,'&quot;');
+ return '<img class="thumbimg" alt="'+esc(name||'')+'" loading="lazy" src="'+srcs[0]+'" data-srcs="'+ds+'" data-i="0" onerror="window.__thumbErr(this)" onclick="window.__zoom(event,this)"><span class="thumbsvg" hidden>'+art(atype,color)+'</span>';
+}
+window.__thumbErr=function(img){var srcs;try{srcs=JSON.parse(img.getAttribute('data-srcs'));}catch(e){srcs=[];}var i=parseInt(img.getAttribute('data-i')||'0',10)+1;if(i<srcs.length){img.setAttribute('data-i',String(i));img.src=srcs[i];return;}img.style.display='none';var sp=img.nextElementSibling;if(sp)sp.hidden=false;};
+function buildThumbHTML(tier){var cap=((typeof PMETA!=='undefined'&&PMETA[tier])?PMETA[tier].name:'')+' 完成イメージ';var key='build-'+tier;var srcs=[];if(window.__EMBED&&window.__EMBED[key])srcs.push(window.__EMBED[key]);srcs.push('images/'+key+'.png');var ds=esc(JSON.stringify(srcs)).replace(/"/g,'&quot;');return '<div class="pthumb"><img class="pthumbimg" alt="'+esc(cap)+'" loading="lazy" src="'+srcs[0]+'" data-srcs="'+ds+'" data-i="0" onerror="window.__thumbErr(this)" onclick="window.__zoom(event,this)"><span class="psvg" hidden>'+art('case',tier==='high'?'ストロベリー':'ピンク')+'</span></div>';}
+
+function spMaple(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L27 14 L34 9 L31 18 L41 17 L34 23 L41 30 L31 28 L31 38 L24 31 L17 38 L17 28 L7 30 L14 23 L7 17 L17 18 L14 9 L21 14 Z" fill="#EE7E1E" stroke="#B3560A" stroke-width="1"/><rect x="23" y="31" width="2" height="9" rx="1" fill="#B3560A"/></svg>';}
+function spMush(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30 Q24 38 34 30 L33 41 Q24 45 15 41 Z" fill="#FBEBD6" stroke="#D9A066" stroke-width="1"/><ellipse cx="24" cy="22" rx="18" ry="13" fill="#EE7E1E" stroke="#B3560A" stroke-width="1.5"/><ellipse cx="16" cy="20" rx="3.2" ry="2.4" fill="#FCE6C8"/><ellipse cx="30" cy="17" rx="4" ry="3" fill="#FCE6C8"/><ellipse cx="25" cy="26" rx="2.4" ry="1.8" fill="#FCE6C8"/><path d="M18 33 q2 3 0 6" stroke="#7a4a1d" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M30 33 q-2 3 0 6" stroke="#7a4a1d" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="35" r="1.4" fill="#5a3413"/><circle cx="28" cy="35" r="1.4" fill="#5a3413"/></svg>';}
+function spSlime(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 32 C8 16 18 12 24 12 C30 12 40 16 40 32 C40 36 33 38 24 38 C15 38 8 36 8 32 Z" fill="#6EC6E6" stroke="#3E97BE" stroke-width="1.5"/><ellipse cx="19" cy="27" rx="2.8" ry="3.8" fill="#fff"/><ellipse cx="29" cy="27" rx="2.8" ry="3.8" fill="#fff"/><circle cx="19.6" cy="28" r="1.5" fill="#234"/><circle cx="29.6" cy="28" r="1.5" fill="#234"/><path d="M14 19 q3 -3 6 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".85"/></svg>';}
+
+document.getElementById('sprites').innerHTML=spMush(40)+spMaple(30)+spSlime(38)+spMaple(24);
+document.getElementById('chips').innerHTML=
+ '<div class="chip"><div class="k">⚡ メイプルに効く</div><div class="v">CPUの速さ</div></div>'+
+ '<div class="chip"><div class="k">🎨 Live2Dに効く</div><div class="v">メモリの広さ</div></div>'+
+ '<div class="chip"><div class="k">📡 配信に効く</div><div class="v">グラフィックボード</div></div>';
+
+var CASES=[
+ {name:'NZXT H6 Flow White',brand:'NZXT',price:18180,color:'ホワイト',ff:'ATX/MicroATX/Mini-ITX（ミドルタワー）',glass:'前面＋側面の2面が強化ガラス',where:'Amazon・ツクモ・ドスパラ・ヨドバシ',blurb:'正面と横の2面がガラスばりで、中の光るパーツがよく見える「見せる」白ケース。配線を裏に隠せて、初めてでもきれいに組めます。'},
+ {name:'NZXT H5 Flow White',brand:'NZXT',price:10980,color:'ホワイト',ff:'ATX/MicroATX/Mini-ITX（ミドルタワー）',glass:'側面が強化ガラス',where:'価格.com・Amazon・楽天・ドスパラ',blurb:'1万円台前半でしっかりした作りの真っ白ケース。前面メッシュで風通しがよく、初めての自作にとても向いています。'},
+ {name:'MONTECH AIR 903 MAX White',brand:'Montech',price:8780,color:'ホワイト',ff:'ATX/MicroATX/Mini-ITX/E-ATX',glass:'側面が強化ガラス',where:'価格.com・ドスパラ・Amazon',blurb:'1万円を切る安さなのに、光る大きめファンが最初から付いてくるお得な白ケース。コスパ重視で可愛く光らせたい子に。'},
+ {name:'MONTECH KING 95 PRO White',brand:'Montech',price:16980,color:'ホワイト',ff:'ATX/MicroATX/Mini-ITX（ピラーレス）',glass:'前面〜側面が曲面の強化ガラス',where:'価格.com・ヨドバシ・ビック・Joshin・ツクモ',blurb:'角が丸くカーブしたガラスで、ぐるっと中が見えるころんと可愛い白ケース。光るファンが6個付きで買ってすぐキラキラ。'},
+ {name:'DEEPCOOL CH510 PASTEL PINK',brand:'DEEPCOOL',price:11580,color:'パステルピンク',ff:'ATX/MicroATX/Mini-ITX/E-ATX',glass:'側面が強化ガラス',where:'ドスパラ限定・価格.com・楽天',blurb:'ふんわり優しいパステルピンクが可愛い、ドスパラ限定カラー。シンプルで組み立てやすく、ピンクで揃えたいけど予算も抑えたい子にちょうどいい一台。'},
+ {name:'Thermaltake The Tower 300 Bubble Pink',brand:'Thermaltake',price:21950,color:'ビビッドピンク',ff:'MicroATX/Mini-ITX（縦長タワー）',glass:'3面が強化ガラス',where:'Amazon・ツクモ・ヨドバシ・パソコン工房・ビック',blurb:'八角柱のすらっとした形と、はっきりした可愛いピンクが目を引く特別感のあるケース。3面ガラスで色々な角度から中を見せられます。'},
+ {name:'ZALMAN P30 PINK V2',brand:'ZALMAN',price:13800,color:'ピンク',ff:'MicroATX/Mini-ITX（ミニタワー・ピラーレス）',glass:'前面＋側面の2面が強化ガラス',where:'価格.com・楽天・Amazon・各PCショップ',blurb:'前と横の角が柱なしのガラスで、中のキラキラが途切れず見えるピンクケース。光る色を変えられるファンが3個付きでお手頃。'},
+ {name:'HYTE Y70 Strawberry Milk',brand:'HYTE',price:38500,color:'ストロベリーミルク',ff:'ATX/MicroATX/Mini-ITX（ミドルタワー）',glass:'前面〜側面の3面パノラマ強化ガラス',where:'Amazon・楽天（リンクスダイレクト）・価格.com',blurb:'いちごミルクみたいなとろける淡いピンクが憧れのケース。柱なしのガラスがぐるっとつながり、中身がショーケースのよう。配信映え・お部屋映え抜群のご褒美の一台。'}
+];
+var caseOpts=CASES.map(function(c,i){return {id:'case-'+i,name:c.name,brand:c.brand,price:c.price,tier:colKey(c.color)==='pink'?'pink':'white',color:c.color,rec:i===4,blurb:c.blurb,specs:'サイズ: '+c.ff+'　／　ガラス: '+c.glass+'　／　買えるお店: '+c.where};});
+
+var CATS=[
+ {id:'case',label:'ケース（おうち・見た目）',type:'case',opt:false,
+  what:'パーツたちが住む「おうち」。中身を守りながら、PC全体の可愛さを決める主役の部分です。',
+  why:'透明な強化ガラスのケースを選ぶと、中で光るパーツが見えてとっても可愛くなります。今回はあなたのご希望どおり、ピンクや白の透明ケースを集めました。サイズ（ATX/MicroATX対応）が合っていれば、中のパーツはそのまま入ります。',
+  options:caseOpts},
+ {id:'cpu',label:'CPU（頭脳）',type:'cpu',opt:false,
+  what:'パソコンの「頭脳」。いろいろな計算や指示を一手に引き受けて、PC全体をテキパキ動かす一番大切なパーツです。',
+  why:'メイプルは混雑マップでCPUの「ひとつあたりの速さ」が効くのでカクつきにくくなります。Live2Dモデルを顔の動きに合わせて動かしたり、OBSで配信したりするのもCPUのお仕事です。',
+  options:[
+   {id:'ryzen5-8600g',name:'AMD Ryzen 5 8600G',brand:'AMD',price:27980,tier:'entry',color:'シルバー＆ブラック',blurb:'グラボなしでメイプルもVTube Studioも動かせる、一番手軽でお財布にやさしい一台。まずはここから始めたい子に。',specs:'6コア12スレッド・最大5.0GHz。そこそこ強い内蔵グラフィック（Radeon 760M）入りで、グラボなしでメイプルや軽めのLive2Dが動きます。冷却ファンも付属。'},
+   {id:'ryzen5-7600',name:'AMD Ryzen 5 7600',brand:'AMD',price:25644,tier:'entry',color:'シルバー＆ブラック',blurb:'混雑マップでもサクサク動かしたい子に。あとから映像パーツを足してパワーアップもしやすい、伸びしろのある一台。',specs:'6コア12スレッド・最大5.1GHz。混雑マップで効くシングル性能が高め。内蔵グラフィックは控えめなので、グラボと組み合わせるのがおすすめ。冷却ファン付き。'},
+   {id:'ryzen7-7700',name:'AMD Ryzen 7 7700',brand:'AMD',price:53800,tier:'standard',color:'シルバー＆ブラック',blurb:'「配信しながらゲームもしたい」を一台でかなえる、ちょうどいいバランスのおすすめモデル。',specs:'8コア16スレッド・最大5.3GHz。働き手（コア）が多く、配信しながらLive2Dを動かしても余裕。省エネタイプで、おしゃれな冷却ファンも付属。'},
+   {id:'ryzen7-9700x',name:'AMD Ryzen 7 9700X',brand:'AMD',price:37800,tier:'standard',color:'シルバー＆ブラック',blurb:'新しくて速いのにお手頃、という良いとこ取りの一台。長く快適に使いたい子に。',specs:'8コア16スレッド・最大5.5GHz。新世代でひとつあたりの速さがさらにアップ。お得なぶん他の可愛いパーツに回せます。冷却ファンは別売り。'},
+   {id:'ryzen7-7800x3d',name:'AMD Ryzen 7 7800X3D',brand:'AMD',price:49980,tier:'high',color:'シルバー＆ブラック',blurb:'ゲームの快適さをとことん追求したい子へ。混雑マップでもなめらか、配信もモデル制作も安心の実力派。',specs:'8コア16スレッド・最大5.0GHz。ゲーム向けの大容量メモリ（3D V-Cache）入りで、混雑マップのカクつきにくさはトップクラス。冷却ファンは別売り。'}
+  ]},
+ {id:'gpu',label:'グラフィックボード（映像）',type:'gpu',opt:false,
+  what:'PCの中の「絵を描く専門の画家さん」。ゲームの綺麗な画面を映したり、配信の映像をなめらかに作ったりします。',
+  why:'メイプルはとても軽いので最低限でも快適ですが、グラボが活躍するのは配信のとき。NVIDIAの「NVENC」という配信専用のしくみがあると、本体に負担をかけずカクつきにくい配信ができます。',
+  options:[
+   {id:'igpu-note',name:'内蔵GPU（CPUの映像機能を使う）',brand:'AMD / Intel',price:0,tier:'entry',color:'なし（内蔵）',blurb:'まずは費用をおさえたい子に。後からグラボを足してパワーアップもできます。',specs:'CPUにもともと入っている映像機能を使う方法。グラボを別で買わないので0円。メイプルや、はじめてのLive2D・VTube Studioくらいなら動かせます。'},
+   {id:'rtx3050-white-lp',name:'玄人志向 RTX3050 6GB WHITE LP',brand:'玄人志向',price:38500,tier:'entry',color:'ホワイト',blurb:'数少ない「真っ白なエントリーグラボ」。NVENC入りで配信デビューにぴったり。',specs:'RTX 3050（メモリ6GB）。NVENC対応で配信もこなせます。コンパクトな白いボードで小さめケースにも入れやすい。'},
+   {id:'rtx4060-white-evo',name:'ASUS DUAL RTX4060 O8G EVO WHITE',brand:'ASUS',price:54000,tier:'standard',color:'ホワイト',blurb:'配信しながらでも安心の定番。白でそろえたい子の主役になれるグラボ。',specs:'RTX 4060（メモリ8GB）。配信しながらゲームをしても余裕、NVENCも新世代でキレイ。ファン2つの白いモデルで見た目も可愛い。'},
+   {id:'rtx4060-white',name:'ASUS DUAL RTX4060 O8G WHITE',brand:'ASUS',price:50900,tier:'standard',color:'ホワイト',blurb:'RTX 4060の白を少しでもお得に。在庫があれば狙い目の一枚。',specs:'RTX 4060（メモリ8GB）。EVOの少し前のモデルで性能はほぼ同じ。白くてコンパクト。'},
+   {id:'rtx4070s-white-evo',name:'ASUS DUAL RTX4070S O12G EVO WHITE',brand:'ASUS',price:119000,tier:'high',color:'ホワイト',blurb:'長く使えるハイスペック。凝ったモデルや高画質配信も思いっきり楽しめる白グラボ。',specs:'RTX 4070 SUPER（メモリ12GB）。重いLive2Dモデルや高画質（フルHD〜WQHD）配信もサクサク。NVENCも強力で画質と安定感が上がります。'}
+  ]},
+ {id:'motherboard',label:'マザーボード（土台）',type:'mobo',opt:false,
+  what:'CPUやメモリ、グラボなどを全部乗せてつなぐ「大きなお盆（土台）」のような板。すべての部品はここに差し込みます。',
+  why:'どのCPUが使えるかは、この板の差し込み口（ソケット）の形で決まります。今回のCPUは全部AMDの「AM5」なので、ここのマザーも全部AM5で相性ぴったり。安心して選べます。',
+  options:[
+   {id:'mobo-asrock-b650m-pg-riptide-wifi-white',name:'ASRock B650M PG Riptide WiFi White',brand:'ASRock',price:20500,tier:'entry',color:'オールホワイト',blurb:'真っ白ボディで、白〜ピンクのおしゃPCを作りたい子にぴったり。RTX 4060クラスも余裕（AM5・相性OK）。',specs:'AM5（Ryzen 7000/8000/9000対応）・MicroATXサイズ。一番速いPCIe 5.0のM.2、Wi-Fi 6E、2.5GbE LANも内蔵。基板まで真っ白。'},
+   {id:'mobo-msi-b650m-project-zero-white',name:'MSI B650M PROJECT ZERO (White)',brand:'MSI',price:28800,tier:'standard',color:'ホワイト（裏配線対応）',blurb:'ケーブルが表から見えなくなり、中身まで真っ白で美しい仕上がりに。見せるPCを作りたい欲ばりさん向け（AM5・相性OK）。',specs:'AM5・MicroATX。ケーブルを裏側に隠せる「裏配線」設計で、ケース内をスッキリ見せられます。DDR5・Wi-Fi対応。'},
+   {id:'mobo-asrock-b650-steel-legend-wifi',name:'ASRock B650 Steel Legend WiFi',brand:'ASRock',price:23580,tier:'high',color:'ホワイト／シルバー',blurb:'しっかりした作りで、重いLive2Dモデルや高画質配信、将来のパーツ追加も安心。長く使いたい子の本命（AM5・相性OK）。',specs:'AM5・ATXサイズ。電源まわりが強力で、PCIe 5.0のM.2、超高速USB Type-C、Wi-Fi 6Eも完備。拡張の余裕たっぷり。'}
+  ]},
+ {id:'memory',label:'メモリ（作業机の広さ）',type:'ram',opt:false,
+  what:'「作業机の広さ」。机が広いほど道具をたくさん広げたまま作業できます。大きいほど色々なアプリを同時に開いてもサクサク。',
+  why:'Live2Dを作りながらVTube Studioで顔を動かし、OBSで配信…と道具をたくさん広げると、机が狭いと固まります。配信もするなら32GB（広い机）がおすすめ。2026年はメモリが値上がり中なので、少し割高に感じても今の相場どおりです。',
+  options:[
+   {id:'crucial-16gb-single',name:'Crucial 16GB×1 DDR5-5600',brand:'Crucial',price:37000,tier:'entry',color:'黒（目立ちにくい）',blurb:'まずはここから、の安心スタート。1枚なので一番お手頃で、足りなくなったら買い足せます。',specs:'16GB×1・DDR5-5600。メイプルもLive2Dも普通に動く基本ライン。あとから1枚足して32GBに増やせます。'},
+   {id:'cfd-w5u5600cs-16g',name:'CFD Standard 16GB×2＝32GB DDR5-5600',brand:'CFD',price:58000,tier:'entry',color:'黒のヒートシンク',blurb:'最初から広い机が欲しい初心者さんに。日本ブランドの安心感もポイント。',specs:'16GB×2＝32GB・DDR5-5600。配信しながらLive2Dを開いても余裕。CFDは日本ブランドで相性保証サービスもあり。'},
+   {id:'crucial-cp2k16g56c46u5',name:'Crucial Pro 16GB×2＝32GB DDR5-5600',brand:'Crucial',price:62000,tier:'standard',color:'黒のヒートシンク',blurb:'迷ったらこれ、の定番おすすめ。信頼できるメーカーで動作が安定、長く安心して使えます。',specs:'16GB×2＝32GB・DDR5-5600。Crucialはメモリを自社製造する有名メーカーで品質が安定。配信＋Live2D＋メイプルを全部開いても余裕。'},
+   {id:'cfd-w5u6000cs-16gc38f',name:'CFD Standard 16GB×2＝32GB DDR5-6000',brand:'CFD',price:65000,tier:'standard',color:'シルバー〜銅色',blurb:'ちょっと速さにこだわりたい子に。RTX 4060クラスと相性がよく、配信中もキビキビ。',specs:'16GB×2＝32GB・DDR5-6000とワンランク上の速さ。混雑マップや重めのLive2Dでも気持ちよく動きます。'},
+   {id:'corsair-vengeance-rgb-white',name:'Corsair VENGEANCE RGB White 32GB DDR5-6000',brand:'Corsair',price:71000,tier:'high',color:'白・上部がRGBで光る',blurb:'可愛さも性能も妥協したくない子へ。真っ白なボディが虹色にふわっと光って、白〜ピンクのケースの主役に。',specs:'16GB×2＝32GB・DDR5-6000。上部がRGBで好きな色に光ります。AMDマザーではBIOSでEXPO/XMPをオンにすると速さが出ます。'}
+  ]},
+ {id:'storage',label:'ストレージSSD（保存箱）',type:'ssd',opt:false,
+  what:'写真やアプリ、ゲームやLive2Dのモデルをしまう「おかたづけの保存箱」。NVMe M.2タイプは小さいのにとっても速いです。',
+  why:'保存箱が速くて広いと、メイプルの起動やマップ移動がサクサクで、Live2Dの重いモデルファイルの読み込みもスムーズ。配信の録画もたくさん入るので、1TB以上が安心です。',
+  options:[
+   {id:'crucial-p310-500gb',name:'Crucial P310 500GB',brand:'Crucial',price:6040,tier:'entry',color:'ブルー基板（見えません）',blurb:'とにかくお手頃で速い、最初の1台にぴったり。足りなくなったら買い足せます。',specs:'500GB・PCIe Gen4・読み込み最大7,100MB/秒。メイプルとLive2D・VTube Studioをひと通り入れるには十分。'},
+   {id:'crucial-p310-1tb',name:'Crucial P310 1TB',brand:'Crucial',price:9278,tier:'entry',color:'ブルー基板（見えません）',blurb:'1万円を切る安さで容量1TB。容量と速さと値段のバランスが一番よく、迷ったらこれ。',specs:'1TB・PCIe Gen4・読み込み最大7,100MB/秒。ゲームもモデルも録画も、ゆとりを持ってしまえる広さ。'},
+   {id:'wd-black-sn770-1tb',name:'WD_BLACK SN770 1TB',brand:'WD (SanDisk)',price:9980,tier:'standard',color:'ブラック基板（見えません）',blurb:'ゲーマーに人気のWD_BLACK。信頼性と5年保証で、配信を続けたい子におすすめ。',specs:'1TB・PCIe Gen4・読み込み最大5,150MB/秒。長く安心の5年保証つき。'},
+   {id:'wd-black-sn770-2tb',name:'WD_BLACK SN770 2TB',brand:'WD (SanDisk)',price:18970,tier:'standard',color:'ブラック基板（見えません）',blurb:'配信の録画をたくさん残したい子に。「保存箱がいっぱい」で困ることがほぼなくなります。',specs:'2TB・PCIe Gen4。重いモデルや高画質録画をいくつも保存できる広さ、5年保証つき。'},
+   {id:'wd-black-sn850x-2tb',name:'WD_BLACK SN850X 2TB',brand:'WD (SanDisk)',price:21230,tier:'high',color:'ブラック基板（見えません）',blurb:'速さも容量も妥協したくない子へ。将来の重いモデルや4K配信にも余裕の保存箱。',specs:'2TB・PCIe Gen4・読み込み最大7,300MB/秒と最速クラス。5年保証つき。'}
+  ]},
+ {id:'cooler',label:'CPUクーラー（冷やす係）',type:'cooler',opt:false,
+  what:'がんばると熱くなるCPUにのせる「ひんやり帽子」。扇風機やお水で頭を冷やして、熱でバテないよう守る係さんです。',
+  why:'混雑マップや配信はCPUががんばる場面。きちんと冷やすと熱によるカクつきや停止を防げて、長時間の配信でも安定。冷却に余裕があるとファンの音も静かで、マイクに雑音が入りにくくなります。',
+  options:[
+   {id:'thermalright-pa120-white',name:'Thermalright Peerless Assassin 120 White',brand:'Thermalright',price:5480,tier:'entry',color:'ホワイト',blurb:'安くて、よく冷えて、見た目も真っ白で清潔感バッチリ。最初の一台にぴったりのコスパ番長。',specs:'ファン2つのホワイト空冷。光りませんがよく冷えます。AM5対応。背が高め（約155mm）なのでケースの対応高さだけ確認を。'},
+   {id:'deepcool-ak400-wh',name:'DEEPCOOL AK400 WH',brand:'DEEPCOOL',price:4480,tier:'entry',color:'ホワイト',blurb:'迷ったらこれ、の定番の白クーラー。お手頃で扱いやすく、初めてさんの失敗しない選択。',specs:'白くてコンパクトな空冷。ファン1つで取り付けやすく、背も低め（約155mm）で小さめケースにも入りやすい。'},
+   {id:'deepcool-ak500-digital-wh',name:'DEEPCOOL AK500 DIGITAL WH',brand:'DEEPCOOL',price:10868,tier:'standard',color:'ホワイト＋ARGB（光る）',blurb:'今どのくらい熱いか数字で見えて、ほんのり光って可愛い。配信中に映えるよくばりさん。',specs:'白い空冷に、CPU温度を数字で表示する小さな画面と、両サイドに光るARGBライト付き。冷却に余裕があり配信中も安心。'},
+   {id:'deepcool-ls520-wh',name:'DEEPCOOL LS520 WH（240mm簡易水冷）',brand:'DEEPCOOL',price:18300,tier:'high',color:'ホワイト＋ARGB（光る）',blurb:'鏡のように奥行きをもって光るポンプがおしゃれ。重いモデルや高画質配信もしっかり冷やせる主役級。',specs:'ラジエーター240mmの白い簡易水冷。お水の力で冷却力が高く、ポンプとファンが光ります。AM5対応。ケース天面か前面に240mm分のスペースが必要。'},
+   {id:'nzxt-kraken-plus-240-rgb-white',name:'NZXT Kraken Plus 240 RGB White',brand:'NZXT',price:24800,tier:'high',color:'ホワイト＋ARGB（光る）',blurb:'ポンプの画面に好きな画像を映せる、自分だけの推しPCが作れる一台。配信映えも最高。',specs:'240mmの白い簡易水冷。丸いポンプに小さな画面が付き、好きな絵やキャラ・温度を表示可。専用アプリで自由に着せ替え。'}
+  ]},
+ {id:'psu',label:'電源ユニット（心臓）',type:'psu',opt:false,
+  what:'コンセントの電気を各パーツが使える形に整えて配る「心臓」。安定して動くかどうかの土台になります。',
+  why:'混雑マップや配信を同時にこなすとパーツが一斉に電気を欲しがります。電源がしっかりしていれば配信中に急に落ちず安心。80PLUS（省エネのお墨付き）付きはムダな発熱や電気代も抑えます。W（ワット）は電気の余裕分です。',
+  options:[
+   {id:'psu-cm-mwe650v3-white',name:'Cooler Master MWE Gold 650 V3 White',brand:'Cooler Master',price:10180,tier:'entry',color:'ホワイト',blurb:'真っ白でこの価格、しかもGold認証。初めての一台にぴったりのコスパ白電源。',specs:'650W・80PLUS Gold・直付けケーブル。内蔵GPUやエントリーGPUのメイプル＋Live2D入門にちょうどいい容量。'},
+   {id:'psu-deepcool-pn650m-wh',name:'DEEPCOOL PN650M WH',brand:'DEEPCOOL',price:13980,tier:'entry',color:'ホワイト',blurb:'ケーブルを必要な分だけ挿せるので、白いケース内をきれいに見せたい子に。',specs:'650W・80PLUS Gold・フルプラグイン（使うケーブルだけ挿せて中スッキリ）。'},
+   {id:'psu-seasonic-coregx650-white',name:'Seasonic CORE GX-650 White',brand:'Seasonic',price:15980,tier:'standard',color:'ホワイト',blurb:'「電源で困りたくない」なら定番の白Seasonic。配信しながらでも余裕。',specs:'650W・80PLUS Gold・フルプラグイン・ATX3.0。電源の老舗で信頼性が高く、RTX 4060クラス＋配信を安心して支えます。'},
+   {id:'psu-corsair-rm750x-shift-white',name:'Corsair RM750x SHIFT White',brand:'Corsair',price:18780,tier:'standard',color:'ホワイト',blurb:'ちょっと余裕の750Wで将来のアップグレードも安心。見た目もおしゃれな白。',specs:'750W・80PLUS Gold・フルプラグイン・ATX3.1/PCIe5.1。差込口が横にあって白ケースでも配線しやすい人気モデル。'},
+   {id:'psu-seasonic-focusgx750-white',name:'Seasonic FOCUS GX-750 White',brand:'Seasonic',price:19980,tier:'high',color:'ホワイト',blurb:'信頼の老舗Seasonicの白。長く使う本気構成の土台にちょうどいい余裕容量。',specs:'750W・80PLUS Gold・フルプラグイン・ATX3.0。RTX 4070クラス＋重いモデル＋高画質配信もしっかり余裕。最新グラボ用ケーブル（12V-2x6）付き。'},
+   {id:'psu-seasonic-focusgx850-white',name:'Seasonic FOCUS GX-850 White',brand:'Seasonic',price:22831,tier:'high',color:'ホワイト',blurb:'「数年先まで一台で安心したい」欲張りさん向けの、余裕たっぷり白電源。',specs:'850W・80PLUS Gold・フルプラグイン・ATX3.0。将来もっと強いGPUに替えても安心の大きめ容量。'}
+  ]},
+ {id:'monitor',label:'モニター（画面）',type:'monitor',opt:true,
+  what:'PCの中身を映してくれる「お顔」のような画面。メイプルの世界やLive2Dのイラストがここに映る、お部屋の主役パーツです。',
+  why:'メイプルは動きがなめらかな方が目が疲れにくく、数字（Hz）が大きいほどスルスル。Live2Dは色が正しく出る画面（sRGB100%以上）だと配信での色がイメージ通りに。画面が大きいほどOBSと並べる作業もらくらく。',
+  options:[
+   {id:'none-monitor',name:'モニターは別で用意／今は買わない',brand:'',price:0,tier:'',color:'-',blurb:'すでに持っている、または後で選ぶ子はこれでOK。合計には含まれません。',specs:'合計金額には含めません。手持ちのモニターをそのまま使えます。'},
+   {id:'monitor-japannext-jn-ips238g165f-hsp-pk',name:'JAPANNEXT 23.8型 165Hz ピンク',brand:'JAPANNEXT',price:19980,tier:'entry',color:'ピンク',blurb:'本体がまるごとピンクの一番可愛いエントリー。メイプルもなめらか、色もきれい。',specs:'23.8インチ・フルHD・IPS・165Hz・sRGB100%。高さ調整や縦回転対応、HDMIケーブル同梱。'},
+   {id:'monitor-japannext-jn-ips238g165f-hsp-w',name:'JAPANNEXT 23.8型 165Hz ホワイト',brand:'JAPANNEXT',price:19980,tier:'entry',color:'ホワイト',blurb:'清楚な真っ白がお好みならこちら。お部屋を白で統一したい子に。',specs:'23.8インチ・フルHD・IPS・165Hz・sRGB100%。スペックはピンク版と同じ。'},
+   {id:'monitor-pixio-px248-wave-white',name:'Pixio PX248 Wave White',brand:'Pixio',price:22900,tier:'entry',color:'ホワイト',blurb:'200Hzでメイプルがとてもなめらか。スピーカー内蔵で最初はこれだけで音も出せます。',specs:'23.8インチ・フルHD・Fast IPS・200Hz・sRGB112%・スピーカー内蔵。ケーブルまで白。'},
+   {id:'monitor-pixio-px278-wave-white',name:'Pixio PX278 Wave White（27型WQHD）',brand:'Pixio',price:33900,tier:'standard',color:'ホワイト',blurb:'27インチと大きめで、Live2DとOBSを並べても作業らくらく。イラストをきれいに見せたい配信向き。',specs:'27インチ・WQHD・Fast IPS・180Hz・sRGB135%・HDR対応。'},
+   {id:'monitor-japannext-jn-ips27g175u-w',name:'JAPANNEXT 27型 4K 175Hz ホワイト',brand:'JAPANNEXT',price:56980,tier:'high',color:'ホワイト',blurb:'4Kでイラストの線も毛先までくっきり。色域が広く、作り込みや高画質配信に長く安心。',specs:'27インチ・4K・IPS・175Hz・sRGB100%／DCI-P3対応の広色域。'}
+  ]},
+ {id:'peripherals',label:'キーボード・マウス・Webカメラ（小物）',type:'kbd',opt:true,
+  what:'PCに「こうしてね」とお願いする手のような道具がキーボードとマウス。Webカメラはお顔をPCに見せる小さな目で、VTuber配信に使います。',
+  why:'メイプルはキーがしっかり反応すると操作が気持ちよく、Live2Dの細かい作業には打ちやすいキーボードが安心。VTube Studioの配信ではWebカメラがお顔の動きを読み取って、キャラクターを動かしてくれます。',
+  options:[
+   {id:'none-periph',name:'小物は別で用意／今は買わない',brand:'',price:0,tier:'',color:'-',blurb:'手持ちのキーボードやマウスを使う子はこれでOK。合計には含まれません。',specs:'合計金額には含めません。配信をするならWebカメラとマイクだけ後で足してもOK。'},
+   {id:'logicool-pebble2-rose-set',name:'Logicool PEBBLE 2 キーボード＋マウスセット（ローズ）',brand:'ロジクール',price:7900,tier:'entry',color:'ローズ（くすみピンク）',blurb:'やさしいくすみピンクが可愛く、つなぐだけですぐ使える初心者にぴったりのセット。配信中もクリック音が静かで安心。',specs:'Bluetooth接続のワイヤレスのキーボード＆マウスセット（付属USBレシーバーでも接続可）。クリック音を約90％おさえた静音タイプで、電池は最大2〜3年もちます。'},
+   {id:'logicool-c920n',name:'Logicool C920n PRO HD Webカメラ',brand:'ロジクール',price:7000,tier:'entry',color:'ブラック',blurb:'VTuber配信デビューにぴったりの定番カメラ。小さくて目立ちにくいです。',specs:'フルHD（1080p/30fps）。明るさを自動調整するので少し暗い部屋でも安心。VTube Studioの顔トラッキングに使えます。'},
+   {id:'logicool-pop-keys-rose',name:'Logicool POP KEYS＋POP Mouse ローズ',brand:'ロジクール',price:15000,tier:'standard',color:'ローズ（ピンク系）',blurb:'丸いキートップがレトロで可愛いメカニカル。配信画面に映っても映え、打ち心地も良く長く使えます。',specs:'メカニカルキーボード＆おそろいマウスのセット。ほどよいクリック感、絵文字キー付き、Bluetoothで配線いらず。'},
+   {id:'logicool-c922n',name:'Logicool C922n PRO Stream Webカメラ',brand:'ロジクール',price:11000,tier:'standard',color:'ブラック',blurb:'配信用に作られたカメラで、お顔の動きをしっかり読み取り。表情豊かに動かしたい子に。',specs:'フルHD（1080p/30fps）＋720pなら60fpsの滑らかな映像。三脚付属で顔トラッキングが安定。'},
+   {id:'razer-quartz-pink-set',name:'Razer Huntsman＋Basilisk Quartz Pink',brand:'レイザー',price:30000,tier:'high',color:'クォーツピンク',blurb:'淡いクォーツピンクで上品に可愛く、本格派にも満足の性能。ゲームも配信も長く安心。',specs:'反応がとても速いゲーミングキーボード＆高性能マウス。押し心地が軽快で混雑マップも素早く操作、ライトもカスタム可。'}
+  ]}
+];
+
+var PRESETS={
+ entry:{case:'case-4',cpu:'ryzen5-8600g',gpu:'igpu-note',motherboard:'mobo-asrock-b650m-pg-riptide-wifi-white',memory:'crucial-16gb-single',storage:'crucial-p310-500gb',psu:'psu-cm-mwe650v3-white',cooler:'thermalright-pa120-white'},
+ standard:{case:'case-4',cpu:'ryzen7-7700',gpu:'rtx4060-white-evo',motherboard:'mobo-asrock-b650m-pg-riptide-wifi-white',memory:'crucial-cp2k16g56c46u5',storage:'wd-black-sn770-1tb',psu:'psu-seasonic-coregx650-white',cooler:'deepcool-ak500-digital-wh'},
+ high:{case:'case-7',cpu:'ryzen7-7800x3d',gpu:'rtx4070s-white-evo',motherboard:'mobo-asrock-b650-steel-legend-wifi',memory:'corsair-vengeance-rgb-white',storage:'wd-black-sn850x-2tb',psu:'psu-seasonic-focusgx750-white',cooler:'deepcool-ls520-wh'}
+};
+var PMETA={
+ entry:{name:'ふんわりエントリーちゃん',target:'お財布にやさしく、まずは始めたい子に。メイプル快適＋はじめての配信デビューにぴったり。'},
+ standard:{name:'きらきらスタンダードちゃん',target:'ゲームも配信もどっちも本気で楽しみたい欲ばりさんに。いちばんおすすめのバランス。',feat:true},
+ high:{name:'とろけるハイスペックちゃん',target:'性能も可愛さも妥協なし。重いLive2Dや高画質配信もこなせて長く安心の本気の一台。'}
+};
+
+var PRICE={},CAT={};
+CATS.forEach(function(c){CAT[c.id]=c;c.options.forEach(function(o){PRICE[o.id]=o.price;});});
+
+var SKEY='maplePCBuilder_v1';
+var STATE={};Object.keys(PRESETS.standard).forEach(function(k){STATE[k]=PRESETS.standard[k];});STATE.monitor='none-monitor';STATE.peripherals='none-periph';
+var activePreset='standard';
+try{var saved=JSON.parse(localStorage.getItem(SKEY));if(saved&&saved.state){CATS.forEach(function(c){if(saved.state[c.id]&&PRICE[saved.state[c.id]]!==undefined)STATE[c.id]=saved.state[c.id];});activePreset=saved.activePreset||null;}}catch(e){}
+function persist(){try{localStorage.setItem(SKEY,JSON.stringify({state:STATE,activePreset:activePreset}));}catch(e){}}
+
+function presetSum(p){var s=0;Object.keys(p).forEach(function(k){s+=PRICE[p[k]]||0;});return s;}
+function tbadge(t){if(t==='entry')return'<span class="tbadge t-entry">エントリー</span>';if(t==='standard')return'<span class="tbadge t-standard">おすすめ</span>';if(t==='high')return'<span class="tbadge t-high">ハイスペック</span>';return'';}
+
+function optHTML(cat,o){var dom=cat+'__'+o.id;var sc=shortColor(o.color);var badges='';
+ if(cat==='case'){if(o.rec)badges+='<span class="recb">いちおし</span>';if(sc)badges+='<span class="cbadge'+(colKey(o.color)==='pink'?' pk':'')+'">'+esc(sc)+'</span>';}
+ else{badges+=tbadge(o.tier);if(sc)badges+='<span class="cbadge'+(colKey(o.color)==='pink'?' pk':'')+'">'+esc(sc)+'</span>';}
+ if(isGlow(o.color))badges+='<span class="cbadge glow">光る</span>';
+ var atype=(o.id==='none-monitor'||o.id==='none-periph')?'none':CAT[cat].type;
+ return '<div class="opt" data-cat="'+cat+'" data-id="'+o.id+'" role="button" tabindex="0" aria-pressed="false" data-act="sel">'+
+  '<div class="optart">'+thumb(cat,o.id,atype,o.color,o.name)+'</div>'+
+  '<div class="optinfo">'+
+   '<div class="optname">'+esc(o.name)+'<span class="chk">✓</span></div>'+
+   '<div class="optmeta"><span class="price">'+yen(o.price)+'</span>'+badges+'</div>'+
+   '<div class="blurb">'+esc(o.blurb)+'</div>'+
+   '<button class="more" data-act="tog" data-dom="'+dom+'">▾ くわしく</button>'+
+   '<div class="spec" id="sp-'+dom+'" hidden>'+esc(o.specs)+'</div>'+
+  '</div></div>';
+}
+function catHTML(c){var ops=c.options.map(function(o){return optHTML(c.id,o);}).join('');
+ return '<section class="cat">'+
+  '<div class="cathead"><div class="optart">'+art(c.type,'pink')+'</div>'+
+   '<div><div class="catname">'+esc(c.label)+(c.opt?'<span class="catopt">任意</span>':'')+'</div>'+
+   '<div class="catwhat">'+esc(c.what)+'</div></div></div>'+
+  '<details class="why"><summary>ⓘ なぜ大事？どう選ぶ？</summary><p>'+esc(c.why)+'</p></details>'+
+  '<div class="opts">'+ops+'</div></section>';
+}
+function presetHTML(tier){var m=PMETA[tier];var sum=presetSum(PRESETS[tier]);
+ return '<div class="pcard'+(m.feat?' feat':'')+'" data-tier="'+tier+'">'+
+  buildThumbHTML(tier)+
+  (m.feat?'<span class="pbadge">いちばん人気</span>':'<span class="pbadge">'+(tier==='entry'?'はじめてさん向け':'こだわり派向け')+'</span>')+
+  '<div class="pname">'+esc(m.name)+'</div>'+
+  '<div class="pprice">パーツ一式 <b>'+yen(sum)+'</b></div>'+
+  '<div class="ptarget">'+esc(m.target)+'</div>'+
+  '<button class="pbtn" data-act="preset" data-tier="'+tier+'">✨ この構成にする</button></div>';
+}
+
+document.getElementById('presets').innerHTML=['entry','standard','high'].map(presetHTML).join('');
+document.getElementById('config').innerHTML=CATS.map(catHTML).join('');
+
+document.getElementById('guide').innerHTML=
+ '<details class="guide"><summary>📖 はじめてさんガイド（必要スペックと買い方のコツ）</summary>'+
+ '<h4>メイプルストーリーに必要なこと</h4><p>'+esc('見た目はかわいい横スクロールですが、古いゲームなので「CPU（頭脳）のひとつの作業をどれだけ速くこなせるか」が一番効きます。推奨はメモリ8GB・GTX1050以上・SSDに50GBの空き。実際に気持ちよく遊ぶなら、ゲームが得意なCPU・メモリ16GB以上・速いSSDがおすすめで、GPUよりCPUが大事です。')+'</p>'+
+ '<h4>Live2D・配信に必要なこと</h4><p>'+esc('モデルを作る「Cubism Editor」、顔に合わせて動かす「VTube Studio」、画面をまとめる「OBS」を一緒に使う前提です。GPUはOpenGL 4.5以上に対応した単体グラフィックボードが必要（内蔵の簡易機能だと正しく動かないことがあります）。メモリはブラウザやお絵かきソフトも開くなら32GBあると安心、と公式が案内しています。')+'</p>'+
+ '<h4>このPCで重視するポイント</h4><p>'+esc('両方に共通して効く「CPUの速さ」が最優先。メイプルはCPUの速さ、Live2D制作はメモリの広さがとくに大事です。2026年6月は世界的にメモリとSSDが値上がり中なので、メモリは最低16GB・できれば32GBを狙うのが現実的です。')+'</p>'+
+ '<h4>買い方・組み立てのコツ</h4><ul>'+
+ '<li>'+esc('予算は「本体」と「まわりの物」を分けて。CPU・グラボ・メモリの本体のほかに、ケース・モニター・キーボード・Webカメラ・Windows（OS）も必要なので、本体とは別に2〜5万円ほど見ておくと安心です。')+'</li>'+
+ '<li>'+esc('相性で一番大事なのは「CPUとマザーの差し込み口（ソケット）の形」。このページの構成はすべてAMDのAM5でそろえて確認済みなので安心して選べます。')+'</li>'+
+ '<li>'+esc('買う場所はツクモ・ドスパラ・パソコン工房・ヨドバシ.com・Amazon・価格.comの最安ショップなどがおすすめ。価格.comで型番を検索すると、その時いちばん安いお店がわかります。')+'</li>'+
+ '<li>'+esc('組み立てが不安なら、お店の「組み立て代行サービス」（数千円〜1万円ほど）を使うと安心。メモリの速さを出す設定（XMP/EXPO）も一緒に頼めます。')+'</li>'+
+ '<li>'+esc('配信には本体のほかにWebカメラ・マイク・配信ソフトのOBS・顔を動かすVTube Studioが必要。Live2Dのモデルは自分で作るほか、ココナラなどで作家さんにお願いもできます。')+'</li>'+
+ '</ul></details>';
+
+function recompute(){var total=0,core=0,casep=0,opt=0;
+ CATS.forEach(function(c){var o=null;for(var i=0;i<c.options.length;i++){if(c.options[i].id===STATE[c.id]){o=c.options[i];break;}}if(!o)return;total+=o.price;if(c.id==='case')casep+=o.price;else if(c.opt)opt+=o.price;else core+=o.price;});
+ document.getElementById('totnum').textContent=yen(total);
+ document.getElementById('tcore').textContent=yen(core);
+ document.getElementById('tcase').textContent=yen(casep);
+ document.getElementById('topt').textContent=yen(opt);
+ var rows=CATS.map(function(c){var o=null;for(var i=0;i<c.options.length;i++){if(c.options[i].id===STATE[c.id]){o=c.options[i];break;}}if(!o)return'';var lbl=c.label.replace(/（.*$/,'');return '<div class="sumrow"><span class="sl">'+esc(lbl)+'</span><span class="sn">'+esc(o.name)+'</span><span class="sp">'+yen(o.price)+'</span></div>';}).join('');
+ document.getElementById('summary').innerHTML=rows+
+  '<div class="sumtot"><span>合計（目安）</span><span class="big">'+yen(total)+'</span></div>'+
+  '<div class="sumnote">'+esc('※ このほかに Windows 11（約2〜2.5万円）・送料・組み立て代行（数千円〜1万円）などが別途かかります。配信をするならマイクも用意するとより安心です。')+'</div>';
+}
+function refreshAll(){var els=document.querySelectorAll('.opt');for(var i=0;i<els.length;i++){var el=els[i];var on=STATE[el.getAttribute('data-cat')]===el.getAttribute('data-id');el.classList.toggle('sel',on);el.setAttribute('aria-pressed',on?'true':'false');}
+ var pc=document.querySelectorAll('.pcard');for(var j=0;j<pc.length;j++){pc[j].classList.toggle('active',pc[j].getAttribute('data-tier')===activePreset);}}
+
+function sel(cat,id){STATE[cat]=id;activePreset=null;refreshAll();recompute();persist();}
+function applyPreset(tier){var p=PRESETS[tier];Object.keys(p).forEach(function(k){STATE[k]=p[k];});activePreset=tier;refreshAll();recompute();persist();}
+
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-act]');if(!t)return;var act=t.getAttribute('data-act');
+ if(act==='tog'){e.stopPropagation();var sp=document.getElementById('sp-'+t.getAttribute('data-dom'));if(sp)sp.hidden=!sp.hidden;return;}
+ if(act==='preset'){applyPreset(t.getAttribute('data-tier'));return;}
+ if(act==='sel'){sel(t.getAttribute('data-cat'),t.getAttribute('data-id'));}
+});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest('.opt[data-act="sel"]');if(!t)return;e.preventDefault();sel(t.getAttribute('data-cat'),t.getAttribute('data-id'));});
+
+document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+document.getElementById('btnReset').addEventListener('click',function(){applyPreset('standard');STATE.monitor='none-monitor';STATE.peripherals='none-periph';refreshAll();recompute();persist();});
+
+function buildQuote(){var d=new Date();var ymd=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';var rows='';var core=0,casep=0,opt=0,total=0;
+ CATS.forEach(function(c){var o=null;for(var i=0;i<c.options.length;i++){if(c.options[i].id===STATE[c.id]){o=c.options[i];break;}}if(!o)return;rows+='<tr><td>'+esc(c.label.replace(/（.*$/,''))+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.brand||'')+'</td><td class="num">'+yen(o.price)+'</td></tr>';total+=o.price;if(c.id==='case')casep+=o.price;else if(c.opt)opt+=o.price;else core+=o.price;});
+ var bname=(activePreset&&typeof PMETA!=='undefined'&&PMETA[activePreset])?PMETA[activePreset].name:'カスタム構成';
+ document.getElementById('quote').innerHTML='<div class="qh"><div><h1>お見積り（積算書）</h1><div style="font-size:13px;color:#99245a;margin-top:4px">'+esc(bname)+'</div></div><div class="qmeta">発行日：'+ymd+'<br>メイプル＆Live2D かわいいPC構成メーカー</div></div><table><thead><tr><th>区分</th><th>パーツ名</th><th>メーカー</th><th class="num">金額（目安）</th></tr></thead><tbody>'+rows+'</tbody></table><div style="text-align:right;margin-top:10px;font-size:12.5px;color:#555">本体小計：<b style="color:#333">'+yen(core)+'</b>　／　ケース：<b style="color:#333">'+yen(casep)+'</b>　／　オプション：<b style="color:#333">'+yen(opt)+'</b></div><div class="qtot">合計（目安）：'+yen(total)+'</div><div class="qnote">※ 価格は2026年6月時点の日本の実売目安です。実際の金額は価格.comやお店で最新をご確認ください。<br>※ このほかに Windows（OS・約2〜2.5万円）、送料、組み立て代行（数千円〜1万円）などが別途かかります。<br>※ パーツの相性（CPUとマザーのソケット）は確認済みの構成です。</div>';
+}
+function printQuote(){buildQuote();document.body.classList.add('print-quote');setTimeout(function(){window.print();},40);}
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-quote');});
+var __bq=document.getElementById('btnQuote');if(__bq)__bq.addEventListener('click',printQuote);
+
+window.__zoom=function(e,img){if(e&&e.stopPropagation)e.stopPropagation();var lb=document.getElementById('lightbox');if(!lb)return;document.getElementById('lbimg').src=img.currentSrc||img.src;document.getElementById('lbcap').textContent=img.alt||'';lb.classList.add('on');document.body.style.overflow='hidden';};
+window.__zoomClose=function(){var lb=document.getElementById('lightbox');if(lb)lb.classList.remove('on');document.body.style.overflow='';};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.__zoomClose();});
+
+(function initChat(){
+ var fab=document.getElementById('chatfab'),panel=document.getElementById('chatpanel');if(!fab||!panel)return;
+ var log=document.getElementById('chatlog'),input=document.getElementById('chatinput'),sendBtn=document.getElementById('chatsend'),sug=document.getElementById('chatsug');
+ var keybar=document.getElementById('keybar'),keyinput=document.getElementById('keyinput');
+ var KEYK='openai_api_key';var history=[];
+ var SYS='あなたは『PCそうだんアシスタント』。メイプルストーリーとLive2D配信のために初めて自作PCを作る女の子に、やさしく寄り添って説明するキャラクターです。むずかしい専門用語は避け、使うときは一言でかみくだいて説明します。明るく短く安心させる口調で、絵文字をほどよく使います。返事は3〜6文くらいに収め、ユーザーの『今の構成』を踏まえて具体的に答えます。メイプルはCPUの速さ、Live2D制作はメモリの広さ、配信はグラボとCPUが効く前提です。値段や在庫は最後に価格.comやお店で確認してね、と添えます。文章は記号の装飾（**や#、マークダウンの箇条書き記号）を使わず、やさしい普通の文章で書きます。';
+ function add(role,text){var d=document.createElement('div');d.className='msg '+(role==='user'?'me':(role==='sys'?'sys':'bot'));d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+ function clean(t){return String(t==null?'':t).replace(/\*\*/g,'').replace(/__/g,'').replace(/`/g,'').replace(/^\s*#{1,6}\s*/gm,'').replace(/^\s*[-*]\s+/gm,'・').replace(/\*/g,'');}
+ function getKey(){try{return localStorage.getItem(KEYK)||'';}catch(e){return '';}}
+ function selSummary(){var lines=[];var total=0;CATS.forEach(function(c){var o=null;for(var i=0;i<c.options.length;i++){if(c.options[i].id===STATE[c.id]){o=c.options[i];break;}}if(o){lines.push(c.label.replace(/（.*$/,'')+'：'+o.name+'（'+yen(o.price)+'）');total+=o.price;}});return lines.join('\n')+'\n合計目安：'+yen(total);}
+ function aiExtract(d){if(d&&typeof d.output_text==='string'&&d.output_text)return d.output_text;var p=[];if(d&&d.output){d.output.forEach(function(it){if(it&&it.type==='message'&&it.content){it.content.forEach(function(c){if(c&&c.type==='output_text'&&c.text)p.push(c.text);});}});}return p.join('\n').trim();}
+ function callDirect(key,sel){var inp=[{role:'developer',content:SYS}];if(sel)inp.push({role:'developer',content:'【ユーザーの今の構成】\n'+sel});history.slice(-10).forEach(function(m){if((m.role==='user'||m.role==='assistant')&&m.content)inp.push({role:m.role,content:m.content});});
+  return fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-5.4-nano',input:inp,max_output_tokens:800})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.error&&j.error.message)?j.error.message:('HTTP '+r.status));return aiExtract(j)||'（うまく返事できませんでした。もう一度ためしてね）';});});}
+ function callProxy(sel){return fetch('api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({history:history.slice(-10),selection:sel})}).then(function(r){if(!r.ok)throw new Error('proxy '+r.status);return r.json();}).then(function(d){return (d&&d.reply)?d.reply:'（うまく返事できませんでした）';});}
+ function showKey(show){keybar.hidden=!show;}
+ function getSel(catId){var c=CAT[catId];if(!c)return null;for(var i=0;i<c.options.length;i++){if(c.options[i].id===STATE[catId])return c.options[i];}return null;}
+ function totalNow(){var t=0;CATS.forEach(function(c){var o=getSel(c.id);if(o)t+=o.price;});return t;}
+ function curName(){return (activePreset&&typeof PMETA!=='undefined'&&PMETA[activePreset])?PMETA[activePreset].name:'今の構成';}
+ function buildSuggestions(){sug.innerHTML='';var qs=[];var cpu=getSel('cpu'),gpu=getSel('gpu'),cs=getSel('case'),mem=getSel('memory');
+  if(cpu)qs.push('「'+cpu.name+'」ってどんな部品？わたしに合ってる？');
+  if(gpu&&gpu.id!=='igpu-note')qs.push('「'+gpu.name+'」で配信はできる？');else if(gpu)qs.push('グラボ無しでもLive2D配信できる？');
+  if(cs)qs.push('「'+cs.name+'」は初心者でも組める？');
+  if(mem)qs.push('メモリ「'+mem.name+'」で足りる？');
+  qs.push('この構成（合計'+yen(totalNow())+'）で、メイプルとLive2D配信は快適？');
+  qs.push('もう少し安くしたい。どこを変えればいい？');
+  qs.slice(0,5).forEach(function(q){var b=document.createElement('button');b.textContent=q;b.addEventListener('click',function(){input.value=q;doSend();});sug.appendChild(b);});
+ }
+ function openP(){panel.classList.add('on');fab.style.display='none';buildSuggestions();
+  if(!log.childNodes.length){add('bot','こんにちは！PCのこと、わからないことは何でも聞いてね。今のあなたの構成を見ながら、やさしく説明するよ🍄');if(!getKey()){add('sys','はじめに右上の ⚙ から、OpenAIのAPIキーを一度だけ入れてね（この端末のブラウザにだけ保存されます）。');showKey(true);}}
+  if(!(input.value||'').trim()){input.value='今の構成（'+curName()+'・合計'+yen(totalNow())+'）って、わたしに合ってる？';}
+  setTimeout(function(){input.focus();input.setSelectionRange&&input.setSelectionRange(input.value.length,input.value.length);},60);
+ }
+ function closeP(){panel.classList.remove('on');fab.style.display='';}
+ fab.addEventListener('click',openP);
+ document.getElementById('chatclose').addEventListener('click',closeP);
+ document.getElementById('chatkey').addEventListener('click',function(){showKey(keybar.hidden);});
+ document.getElementById('keysave').addEventListener('click',function(){var v=(keyinput.value||'').trim();if(!v)return;try{localStorage.setItem(KEYK,v);}catch(e){}keyinput.value='';showKey(false);add('sys','キーを保存したよ🔑 さっそく聞いてみてね！');});
+ document.getElementById('keyclear').addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem(KEYK);}catch(e2){}add('sys','保存したキーを消しました。');});
+ function doSend(){var q=(input.value||'').trim();if(!q)return;input.value='';add('user',q);history.push({role:'user',content:q});var t=add('bot','…考え中…');var sel=selSummary();var key=getKey();
+  var p=key?callDirect(key,sel):callProxy(sel);
+  p.then(function(rep){rep=clean(rep);t.remove();add('bot',rep);history.push({role:'assistant',content:rep});}).catch(function(err){t.remove();if(!key){add('sys','AIとお話しするには ⚙ からAPIキーを入れてね（または chat_server.py を起動）。');showKey(true);}else{add('sys','エラー：'+(err&&err.message?err.message:err));}});
+ }
+ sendBtn.addEventListener('click',doSend);
+ input.addEventListener('keydown',function(e){if(e.key==='Enter')doSend();});
+})();
+
+refreshAll();recompute();
+})();
+</script>
+</body>
+</html>
